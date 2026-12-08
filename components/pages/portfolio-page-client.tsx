@@ -8,8 +8,9 @@ import Image from "next/image"
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { PortfolioProjectLink, useRestoreProjectSource } from "@/components/portfolio-project-link"
+import { useRestoreProjectSource } from "@/components/portfolio-project-link"
 import { cn } from "@/lib/utils"
+import { PortfolioPreviewLink } from "@/components/portfolio-preview-link"
 import { ArrowUpRight, X, Search } from "lucide-react"
 import {
   WORKS as DEMO_WORKS,
@@ -702,11 +703,11 @@ export function PortfolioGrid({
                     transform: visible ? "translateY(0)" : "translateY(20px)",
                   }}
                 >
-                  <PortfolioProjectLink
+                  <PortfolioPreviewLink
                     href={getWorkPublicPath(work.slug)}
                     filters={filters}
-                    className="group relative block w-full overflow-hidden text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-temo-gold"
-                    aria-label={`查看 ${work.title}`}
+                    title={work.title}
+                    year={work.year}
                   >
                     <div
                       className={cn(
@@ -714,7 +715,7 @@ export function PortfolioGrid({
                         work.size === "large" ? "aspect-[4/5]" : work.size === "medium" ? "aspect-square" : "aspect-[4/3]"
                       )}
                     >
-                      <div className="absolute inset-0 motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.03]">
+                      <div className="absolute inset-0">
                         <Image
                           src={proxyImage(work.cover)}
                           alt={work.title}
@@ -729,23 +730,8 @@ export function PortfolioGrid({
                           referrerPolicy="no-referrer"
                         />
                       </div>
-                      <div
-                        className="absolute inset-0 bg-linear-to-t from-[#0c0b09] via-[#0c0b09]/25 to-transparent opacity-90 transition-opacity duration-400 group-hover:opacity-100 motion-reduce:transition-none"
-                        aria-hidden="true"
-                      />
-                      <div className="absolute top-4 right-4 flex size-8 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white transition-opacity duration-300 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none" aria-hidden="true">
-                        <ArrowUpRight className="size-3.5" />
-                      </div>
-                      <div className="absolute inset-x-0 bottom-0 p-5">
-                        <p className="mb-1 flex flex-wrap items-baseline gap-x-2 text-[11px] tracking-wider text-temo-gold uppercase">
-                          <span>{getWorkCategoryGroupValues(work).map(catLabel).join(" · ")}</span>
-                          {work.year && <span className="shrink-0 text-white/75">{work.year}</span>}
-                        </p>
-                        <h3 className="mb-0.5 text-base font-bold leading-tight text-white">{work.title}</h3>
-                        <p className="text-xs text-white/70">{work.subtitle}</p>
-                      </div>
                     </div>
-                  </PortfolioProjectLink>
+                  </PortfolioPreviewLink>
                 </div>
               </div>
             ))}
